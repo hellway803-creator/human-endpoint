@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Human Endpoint — your supervisor is an API</title>
+<meta name="description" content="You are the human endpoint. An AI supervisor sends three strict requests; write a response that passes the audit. A tiny role-reversal game built on Pollinations.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="scanlines" aria-hidden="true"></div>
+<div class="page">
+  <header class="shell top">
+    <a class="brand" href="./"><span class="status-dot" aria-hidden="true"></span>Human Endpoint<span>_</span></a>
+    <div class="account">
+      <span id="connect-note" class="connect-note">Your balance, your shift.</span>
+      <polli-connect budget="2" expiry="1" models="text"></polli-connect>
+      <button id="restart" class="text-button" type="button" hidden>New shift</button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Endpoint operations · human division</p>
+      <h1>Your supervisor<br>is an API.<br><em>You are the endpoint.</em></h1>
+      <p class="lede">Three requests arrive. Each one has a path, a purpose, and constraints that will be checked exactly. Write the response body. SUPERVISOR-7 will audit it. Pass, or revise.</p>
+      <p class="privacy"><span aria-hidden="true">●</span> Fictional workplace. No names, recordings, or personal data. Nothing is saved.</p>
+    </section>
+
+    <div class="opsbar">
+      <span id="queue-status">queue 01 / 03</span>
+      <span id="points-status">score 0 / 9</span>
+      <span class="opsbar-note">SLA: one clear answer</span>
+    </div>
+
+    <section class="terminal panel" aria-labelledby="request-title">
+      <div class="terminal-bar">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>SUPERVISOR-7 / request</span>
+        <span id="method" class="method">POST</span>
+      </div>
+      <div class="terminal-body">
+        <div class="request-head">
+          <div>
+            <p class="step-label">incoming request</p>
+            <h2 id="request-title">A task arrives.</h2>
+          </div>
+          <span id="endpoint" class="endpoint">/endpoint</span>
+        </div>
+        <div class="request-copy">
+          <p id="request-detail"></p>
+          <ul id="constraints"></ul>
+        </div>
+
+        <form id="response-form" class="response-form">
+          <label class="field">
+            <span>Response body</span>
+            <textarea id="response" rows="6" maxlength="700" placeholder="Write the response. Every constraint is checked."></textarea>
+          </label>
+          <div class="actions">
+            <button id="send" class="primary" type="submit">Send to supervisor <span aria-hidden="true">→</span></button>
+            <span id="status" class="status" role="status" aria-live="polite">Connect with Pollinations to begin.</span>
+          </div>
+        </form>
+
+        <section id="audit" class="audit" aria-live="polite" hidden>
+          <div class="audit-head">
+            <div>
+              <p class="step-label">audit result</p>
+              <h3 id="audit-title">Response reviewed.</h3>
+            </div>
+            <span id="audit-state" class="audit-state">PASS</span>
+          </div>
+          <p id="audit-note" class="audit-note"></p>
+          <ul id="violations" class="violations"></ul>
+          <div class="audit-score"><span id="audit-points">0</span><small>points</small></div>
+          <div class="actions">
+            <button id="next" class="primary" type="button">Next request</button>
+            <span id="audit-status" class="status" role="status" aria-live="polite"></span>
+          </div>
+        </section>
+
+        <section id="final" class="final" aria-live="polite" hidden>
+          <p class="step-label">shift closed</p>
+          <h2 id="final-title">Performance review filed.</h2>
+          <p id="final-rank" class="final-rank"></p>
+          <p id="final-score" class="final-score"></p>
+          <button id="again" class="primary" type="button">Start another shift</button>
+        </section>
+      </div>
+    </section>
+
+    <aside class="handbook" aria-label="Endpoint handbook">
+      <p class="step-label">human endpoint handbook</p>
+      <div class="handbook-grid">
+        <article><span>01</span><h3>Read the constraints.</h3><p>Exact sentence counts, word counts, banned words and required endings all matter.</p></article>
+        <article><span>02</span><h3>Answer the request.</h3><p>Useful content first. Cleverness does not excuse a missing field.</p></article>
+        <article><span>03</span><h3>Revise on fail.</h3><p>You get the audit notes. Fix the violations and send the same request again.</p></article>
+      </div>
+      <p class="tiny">Built for <a href="https://github.com/pollinations/pollinations/issues/23938" target="_blank" rel="noreferrer">Pollinations quest #23938</a>. Pollinations is the only backend. SUPERVISOR-7 is fictional; the constraints are not.</p>
+    </aside>
+  </main>
+
+  <footer class="footer shell">
+    <a class="badge-link" href="https://pollinations.ai/?ref=the-human-endpoint" target="_blank" rel="noreferrer"><img src="https://raw.githubusercontent.com/pollinations/pollinations/main/packages/ui/src/brand/badge-made-with.svg" alt="Made with pollinations.ai"></a>
+    <span>Human uptime is not guaranteed.</span>
+  </footer>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/@pollinations/ui@0.1.0-alpha.54/dist/connect.js"></script>
+<script src="app.js" defer></script>
+</body>
+</html>
